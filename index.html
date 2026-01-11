@@ -3,135 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shikhar Traders | Full-Stack & AI Developer</title>
+  <title>Shikhar Traders | Full-Stack & AI Architect</title>
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --primary: #00d2ff;
+      --secondary: #92fe9d;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #e0e6ed;
+      --text-dim: #94a3b8;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
       font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      background: linear-gradient(135deg,#0F2027,#203A43,#2C5364);
-      color: #e5f0ff;
+      background: #05070a;
+      color: var(--text-main);
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
-    .bg {
+    /* Luxury Background Mesh */
+    .bg-mesh {
       position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 20% 20%,rgba(56,189,248,.15),transparent 40%),
-                  radial-gradient(circle at 80% 80%,rgba(34,211,238,.15),transparent 40%);
-      animation: move 20s linear infinite;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(146, 254, 157, 0.08) 0%, transparent 40%);
       z-index: -1;
     }
-    @keyframes move {
-      0% {transform: translateY(0);}
-      50% {transform: translateY(-40px);}
-      100% {transform: translateY(0);}
+
+    /* Animated Grain Overlay for Texture */
+    .bg-mesh::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      opacity: 0.2;
+      pointer-events: none;
     }
 
     header {
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      padding: 100px 20px;
+      padding: 0 20px;
     }
+
     header h1 {
-      font-size: 3rem;
-      font-weight: 700;
-    }
-    header p {
-      margin-top: 10px;
-      color: #9ae6ff;
-      font-size: 1.2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      background: linear-gradient(to right, #fff, #64748b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+      margin-bottom: 10px;
     }
 
+    .badge {
+      background: rgba(255,255,255,0.05);
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--glass-border);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    /* Bento Grid Layout */
     .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 40px 20px;
+      max-width: 1200px;
+      margin: -100px auto 100px;
+      padding: 0 20px;
       display: grid;
-      gap: 30px;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      gap: 20px;
     }
 
-    .glass {
-      background: rgba(255,255,255,0.12);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 20px;
-      padding: 30px;
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      overflow: hidden;
     }
+
+    .glass-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .about { grid-column: span 2; }
+    .stack { grid-column: span 1; }
+    .projects { grid-column: span 3; }
+    .connect { grid-column: span 3; text-align: center; }
 
     h2 {
-      margin-bottom: 15px;
-      color: #7dd3fc;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    ul { margin-left: 20px; }
+    .accent { color: var(--primary); }
 
-    footer {
-      text-align: center;
-      padding: 40px;
-      color: #9ae6ff;
+    .tech-pill {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      margin: 4px;
       font-size: 0.9rem;
+      border: 1px solid transparent;
+      transition: 0.3s;
     }
 
-    @media(max-width:768px){
-      header h1 { font-size: 2.2rem; }
+    .tech-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .project-item {
+      padding: 20px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .project-item h3 { margin-bottom: 8px; color: #fff; }
+    
+    footer {
+      padding: 60px;
+      text-align: center;
+      opacity: 0.6;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+      .about, .stack, .projects, .connect { grid-column: span 1; }
+      header { height: 60vh; }
     }
   </style>
 </head>
 <body>
 
-<div class="bg"></div>
+<div class="bg-mesh"></div>
 
 <header>
+  <div class="badge">Available for Projects 2026</div>
   <h1>Shikhar Traders</h1>
-  <p>Full-Stack Developer • AI Tools Builder • Glass UI Enthusiast</p>
+  <p style="color: var(--text-dim); font-size: 1.2rem; max-width: 600px;">
+    Crafting high-performance digital solutions where <b>Artificial Intelligence</b> meets <b>Premium User Experience</b>.
+  </p>
 </header>
 
 <section class="container">
 
-  <div class="glass">
-    <h2>About Me</h2>
-    <p>
-      I’m a <b>Full-Stack Web & AI Developer</b> focused on building modern,
-      visually polished and scalable applications.
+  <div class="glass-card about">
+    <h2><span class="accent">/</span> The Vision</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 20px;">
+      I specialize in bridging the gap between complex AI logic and intuitive interface design. 
+      My approach is rooted in <b>minimalism</b> and <b>scalability</b>.
     </p>
-    <p><br>My philosophy: <b>Build → Learn → Improve → Ship</b></p>
+    <p style="color: var(--text-dim);">
+      Currently pushing the boundaries of what's possible with LLMs and real-time data processing.
+    </p>
   </div>
 
-  <div class="glass">
-    <h2>Tech Stack</h2>
-    <ul>
-      <li>HTML, CSS, JavaScript</li>
-      <li>Python, Dart</li>
-      <li>Git, GitHub, Firebase</li>
-      <li>AI & LLM Tools</li>
-    </ul>
+  <div class="glass-card stack">
+    <h2><span class="accent">/</span> Stack</h2>
+    <div>
+      <span class="tech-pill">Python</span>
+      <span class="tech-pill">Dart</span>
+      <span class="tech-pill">React</span>
+      <span class="tech-pill">Firebase</span>
+      <span class="tech-pill">PyTorch</span>
+      <span class="tech-pill">Git</span>
+    </div>
   </div>
 
-  <div class="glass">
-    <h2>Projects</h2>
-    <ul>
-      <li><b>clip-cutter</b> – Video editing utility</li>
-      <li><b>Proassets-website-</b> – Responsive website</li>
-      <li><b>awesome-llm-apps</b> – AI tools collection</li>
-    </ul>
+  <div class="glass-card projects">
+    <h2><span class="accent">/</span> Selected Works</h2>
+    <div class="project-list">
+      <div class="project-item">
+        <h3>clip-cutter</h3>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">High-efficiency video processing utility leveraging automated cut-detection.</p>
+      </div>
+      <div class="project-item">
+        <h3>Proassets-website</h3>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">A luxury real-estate asset management platform with seamless UI.</p>
+      </div>
+      <div class="project-item">
+        <h3>awesome-llm-apps</h3>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">A curated ecosystem of AI implementations and toolkits.</p>
+      </div>
+    </div>
   </div>
 
-  <div class="glass">
-    <h2>Connect</h2>
-    <p>🌐 GitHub: github.com/shikhartraders</p>
-    <p>📩 Open to collaboration & learning</p>
+  <div class="glass-card connect">
+    <h2>Let's build the future together.</h2>
+    <p style="margin-bottom: 30px; color: var(--text-dim);">Open for collaborations and architectural consultations.</p>
+    <a href="https://github.com/shikhartraders" style="color: var(--primary); text-decoration: none; font-weight: 600; font-size: 1.2rem;">
+      github.com/shikhartraders →
+    </a>
   </div>
 
 </section>
 
 <footer>
-  © 2026 Shikhar Traders • Glassmorphism Portfolio
+  DESIGNED BY SHIKHAR TRADERS &bull; &copy; 2026 &bull; BUILT WITH PRECISION
 </footer>
 
 </body>
