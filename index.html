@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shikhar Traders | Full-Stack & AI Developer</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg,#0F2027,#203A43,#2C5364);
+      color: #e5f0ff;
+      overflow-x: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%,rgba(56,189,248,.15),transparent 40%),
+                  radial-gradient(circle at 80% 80%,rgba(34,211,238,.15),transparent 40%);
+      animation: move 20s linear infinite;
+      z-index: -1;
+    }
+    @keyframes move {
+      0% {transform: translateY(0);}
+      50% {transform: translateY(-40px);}
+      100% {transform: translateY(0);}
+    }
+
+    header {
+      text-align: center;
+      padding: 100px 20px;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    header p {
+      margin-top: 10px;
+      color: #9ae6ff;
+      font-size: 1.2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+      display: grid;
+      gap: 30px;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #7dd3fc;
+    }
+
+    ul { margin-left: 20px; }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #9ae6ff;
+      font-size: 0.9rem;
+    }
+
+    @media(max-width:768px){
+      header h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<header>
+  <h1>Shikhar Traders</h1>
+  <p>Full-Stack Developer • AI Tools Builder • Glass UI Enthusiast</p>
+</header>
+
+<section class="container">
+
+  <div class="glass">
+    <h2>About Me</h2>
+    <p>
+      I’m a <b>Full-Stack Web & AI Developer</b> focused on building modern,
+      visually polished and scalable applications.
+    </p>
+    <p><br>My philosophy: <b>Build → Learn → Improve → Ship</b></p>
+  </div>
+
+  <div class="glass">
+    <h2>Tech Stack</h2>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>Python, Dart</li>
+      <li>Git, GitHub, Firebase</li>
+      <li>AI & LLM Tools</li>
+    </ul>
+  </div>
+
+  <div class="glass">
+    <h2>Projects</h2>
+    <ul>
+      <li><b>clip-cutter</b> – Video editing utility</li>
+      <li><b>Proassets-website-</b> – Responsive website</li>
+      <li><b>awesome-llm-apps</b> – AI tools collection</li>
+    </ul>
+  </div>
+
+  <div class="glass">
+    <h2>Connect</h2>
+    <p>🌐 GitHub: github.com/shikhartraders</p>
+    <p>📩 Open to collaboration & learning</p>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Shikhar Traders • Glassmorphism Portfolio
+</footer>
+
+</body>
+</html>
